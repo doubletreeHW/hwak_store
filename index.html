@@ -19,6 +19,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:
 .wrap{width:min(1240px,100%);margin-inline:auto;padding-inline:max(16px,3vw)}
 .logo{font:800 22px/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.03em;color:inherit;text-decoration:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.ph{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 </head>
 <body>
@@ -43,11 +44,12 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:
 
 <style>
 .hero{--x:64%;position:relative;background:#000;color:#fff;height:min(calc(100vh - 60px),820px);min-height:600px;overflow:hidden;isolation:isolate}
-.hero .word{position:absolute;inset:5% 0 auto;text-align:center;font:800 27vw/.8 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.06em;color:#17171a;z-index:-2;user-select:none}
+.hero .word{position:absolute;inset:5% 0 auto;text-align:center;font:800 23vw/.8 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.06em;color:#17171a;z-index:-2;user-select:none}
 .hero .beam{position:absolute;inset:0;z-index:-1;background:linear-gradient(#ffffff40,#ffffff08 80%);clip-path:polygon(calc(var(--x) - 5%) 0,calc(var(--x) + 5%) 0,calc(var(--x) + 30%) 100%,calc(var(--x) - 30%) 100%);animation:on 1.6s steps(1) both}
 .hero .pool{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 46% 60% at var(--x) 34%,#ffffff33,transparent 72%)}
 @keyframes on{0%{opacity:0}18%{opacity:.7}24%{opacity:.1}38%{opacity:.9}44%{opacity:.3}56%{opacity:1}}
 .hero>svg{position:absolute;bottom:0;left:64%;height:94%;transform:translateX(-50%);z-index:0}
+.hero .real{position:absolute;inset:0 0 0 auto;width:min(100%,900px);height:100%;object-fit:cover;object-position:50% 15%;-webkit-mask:linear-gradient(90deg,transparent,#000 25%);mask:linear-gradient(90deg,transparent,#000 25%)}
 .hero .say{position:absolute;inset:auto 0 0;z-index:1;padding-block:120px 44px;background:linear-gradient(transparent,#000000e0 55%,#000 85%)}
 .hero h1{font-size:clamp(34px,5vw,52px);line-height:1.08;letter-spacing:-.03em;max-width:7em}
 .hero p{margin:14px 0 22px;color:#d0d0d6;max-width:27em}
@@ -65,7 +67,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:
 }
 .hero h1 span{display:block;overflow:hidden;padding-bottom:.08em}.hero h1 i{display:block;font-style:normal}
 #dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-@media(max-width:760px){.hero{--x:50%}.hero>svg{left:50%;height:82%;bottom:14%}.hero .word{font-size:33vw}.hero .say{padding-bottom:28px}}
+@media(max-width:760px){.hero{--x:50%}.hero>svg{left:50%;height:82%;bottom:14%}.hero .word{font-size:23vw}.hero .say{padding-bottom:28px}}
 </style>
 <main id="top">
 <section class="hero" id="look">
@@ -120,7 +122,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:
 .rail .n{position:absolute;left:10px;top:4px;font:800 46px/1.1 Archivo,sans-serif;color:#111;z-index:1;pointer-events:none}
 .card{position:relative}
 .pic{display:block;width:100%;aspect-ratio:5/6;background:var(--tile);overflow:hidden}
-.pic svg{width:100%;height:100%;display:block;transition:transform .35s}.pic:hover svg{transform:scale(1.05)}
+.pic svg,.pic .ph{width:100%;height:100%;display:block;transition:transform .35s}.pic:hover>*{transform:scale(1.05)}
 .card h3{font-size:15px;font-weight:400;line-height:1.4;margin-top:10px}.card h3 button{text-align:start}
 .pr{font-weight:700;font-size:16px}.pr i{font-style:normal;color:var(--hit);margin-inline-end:6px}.rank .pr i{color:#8fa0ff}
 .tag{font-size:13px;color:var(--mute)}.rank .tag{color:#a5a5ae}
@@ -141,8 +143,8 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:
 @keyframes dash{from{transform:translateX(100vw)}to{transform:translateX(-60vw)}}
 .stage .obj{position:absolute;left:50%;top:45%;width:min(82vw,56vh,540px);aspect-ratio:1;transform:translate(-50%,-50%)}
 .stage .obj svg{width:100%;height:100%;overflow:visible}
-.stage .run svg{animation:run .5s ease-in-out infinite alternate}@keyframes run{from{transform:rotate(-9deg) translateY(-7%)}to{transform:rotate(1deg)}}
-.stage .hang svg{transform-origin:50% 0;animation:hang 2.4s ease-in-out infinite alternate}@keyframes hang{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.stage .run>*{animation:run .5s ease-in-out infinite alternate}@keyframes run{from{transform:rotate(-9deg) translateY(-7%)}to{transform:rotate(1deg)}}
+.stage .hang>*{transform-origin:50% 0;animation:hang 2.4s ease-in-out infinite alternate}@keyframes hang{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
 .stage .foot{position:absolute;inset:auto 0 26px}.stage .foot .wrap{display:flex;flex-wrap:wrap;align-items:end;gap:12px}
 .stage h2{margin-inline-end:auto}.stage h2 small{display:block;font-size:17px;font-weight:500;letter-spacing:0;margin-top:6px}
 .stage button{min-width:48px;height:48px;padding:0 16px;box-shadow:inset 0 0 0 1.5px currentColor;font-weight:700}
@@ -219,45 +221,22 @@ dialog .x{position:absolute;right:4px;top:4px;width:44px;height:44px;font-size:2
 <script>
 {
 const $=i=>document.getElementById(i), won=n=>n.toLocaleString('ko-KR')+'원';
-/* 상품 목록: [이름, 카테고리, 그림, 주색, 보조색, 정가, 할인%, 성별(A 공용/M/W)] 여기만 바꾸면 화면이 바뀝니다 */
+/* 상품 목록: [고유번호, 이름, 카테고리, 그림, 주색, 보조색, 정가, 할인%, 성별(A 공용/M/W)] 사진은 위에서부터 photos/01.jpg, 02.jpg 순서로 올리면 그림 대신 표시됩니다 */
 const P=[
-['나이트런 후드 셸','아우터','hshell','#25252b','#4d68ff',159000,0,'A'],
-['에어그리드 러닝 티','상의','tee','#fafafa','#25252b',45000,20,'M'],
-['루프백 오버 후디','상의','hood','#8d9099','#f4f4f4',99000,30,'A'],
-['템포 쿠션 러너','신발','shoe','#f7f7f8','#2340e8',149000,15,'A'],
-['테이퍼드 트랙 팬츠','하의','pants','#1d1d22','#e9e9ee',79000,0,'M'],
-['하이라이즈 레깅스','하의','legg','#3b2030','#e58fb0',69000,25,'W'],
-['라이트 퀼팅 푸퍼','아우터','puff','#2340e8','#0d1a6b',229000,35,'A'],
-['식스패널 러닝 캡','모자','cap','#1d1d22','#fafafa',35000,0,'A'],
-['데일리 롤 백팩','가방·양말','pack','#33363d','#ff5a48',89000,10,'A'],
-['헤비 코튼 박스 티','상의','tee','#1d1d22','#fafafa',39000,0,'A'],
-['코트 플리츠 스커트','하의','skirt','#fafafa','#2340e8',59000,20,'W'],
-['트레일 그립 로우','신발','shoe','#5b6148','#ff7a3c',169000,0,'M'],
-['컬러블록 윈드브레이커','아우터','shell','#e8443a','#fafafa',129000,40,'A'],
-['브러시드 크루넥','상의','crew','#d8c9b2','#6d5a40',75000,0,'A'],
-['5인치 러닝 쇼츠','하의','short','#2340e8','#fafafa',42000,15,'M'],
-['쿠션 크루 삭스 2팩','가방·양말','sock','#fafafa','#1d1d22',15000,0,'A'],
-['코트 클래식 레더','신발','shoe','#fafafa','#b8322a',119000,20,'A'],
-['소프트 플리스 후디','상의','hood','#e9b7c4','#fafafa',89000,10,'W'],
-['경량 다운 베스트','아우터','vest','#4a4e57','#16171b',119000,30,'M'],
-['와이드 스웨트 팬츠','하의','pants','#a5a7ae','#fafafa',72000,0,'A'],
-['슬림핏 트레이닝 티','상의','tee','#6b3fa0','#fafafa',42000,30,'W'],
-['버킷 리플렉트 햇','모자','bucket','#8b8f98','#fafafa',42000,20,'A'],
-['스피드 레이서','신발','shoe','#ff5a48','#1d1d22',219000,0,'A'],
-['트랙 집업 재킷','아우터','shell','#143d2f','#f4e9cf',109000,0,'A'],
-['시그니처 로고 후디','상의','hood','#1d1d22','#4d68ff',99000,0,'M'],
-['라운지 스웨트 쇼츠','하의','short','#c9b79c','#1d1d22',45000,0,'W'],
-['짐 더플 백','가방·양말','duff','#1d1d22','#4d68ff',79000,25,'A'],
-['심리스 트레이닝 레깅스','하의','legg','#25252b','#8d9099',75000,0,'W'],
-['워시드 볼 캡','모자','cap','#6a86a8','#fafafa',32000,15,'A'],
-['롱 퀼팅 파카','아우터','puff','#1d1d22','#4a4a52',289000,20,'W'],
-['피케 스포츠 티','상의','tee','#143d2f','#f4e9cf',49000,0,'M'],
-['올데이 워킹화','신발','shoe','#c4c6cc','#fafafa',109000,30,'W'],
-['카고 유틸리티 팬츠','하의','pants','#5b6148','#25291c',95000,25,'M'],
-['컬러 리브 삭스','가방·양말','sock','#2340e8','#fafafa',9000,0,'A'],
-['빈티지 크루넥','상의','crew','#2b3a63','#fafafa',79000,35,'A'],
-['미드 하이탑','신발','high','#1d1d22','#fafafa',139000,0,'A']
-].map((a,i)=>({id:i,n:a[0],c:a[1],k:a[2],a:a[3],b:a[4],p:a[5],d:a[6],s:a[7],f:Math.round(a[5]*(100-a[6])/100000)*1000||a[5]}));
+[0,'나이트런 후드 셸','아우터','hshell','#25252b','#4d68ff',159000,0,'A'],
+[3,'템포 쿠션 러너','신발','shoe','#f7f7f8','#2340e8',149000,15,'A'],
+[6,'라이트 퀼팅 푸퍼','아우터','puff','#2340e8','#0d1a6b',229000,35,'A'],
+[2,'루프백 오버 후디','상의','hood','#8d9099','#f4f4f4',99000,30,'A'],
+[9,'헤비 코튼 박스 티','상의','tee','#1d1d22','#fafafa',39000,0,'A'],
+[4,'테이퍼드 트랙 팬츠','하의','pants','#1d1d22','#e9e9ee',79000,0,'M'],
+[22,'스피드 레이서','신발','shoe','#ff5a48','#1d1d22',219000,0,'A'],
+[12,'컬러블록 윈드브레이커','아우터','shell','#e8443a','#fafafa',129000,40,'A'],
+[5,'하이라이즈 레깅스','하의','legg','#3b2030','#e58fb0',69000,25,'W'],
+[13,'브러시드 크루넥','상의','crew','#d8c9b2','#6d5a40',75000,0,'A'],
+[7,'식스패널 러닝 캡','모자','cap','#1d1d22','#fafafa',35000,0,'A'],
+[8,'데일리 롤 백팩','가방·양말','pack','#33363d','#ff5a48',89000,10,'A']
+].map((a,i)=>({id:a[0],n:a[1],c:a[2],k:a[3],a:a[4],b:a[5],p:a[6],d:a[7],s:a[8],f:Math.round(a[6]*(100-a[7])/100000)*1000,file:`photos/${String(i+1).padStart(2,'0')}.jpg`}));
+const By=Object.fromEntries(P.map(p=>[p.id,p])), PH={}; /* PH: 올라와 있는 실사 사진 */
 
 let uid=0;
 const body='M72 46L44 58Q28 66 23 108L15 176L42 181L53 112L51 194Q100 202 149 194L147 112L158 181L185 176L177 108Q172 66 156 58L128 46Q100 62 72 46Z';
@@ -290,7 +269,7 @@ duff:(a,b)=>['M30 88Q100 72 170 88Q184 124 172 166Q100 176 28 166Q16 124 30 88Z'
 sock:(a,b)=>['M44 24H84V118Q88 134 110 146Q128 158 118 172Q106 182 86 174L52 156Q40 146 42 128ZM104 24H144V110Q148 126 168 138Q186 150 176 166Q164 176 140 164L126 156V146Q106 134 104 116Z',F('M40 24H150V34H40ZM40 42H150V50H40Z',b)+F('M98 150Q134 150 116 190L84 176ZM158 140Q190 140 180 176L142 164Z','#000',.16)+mark(64,72,b,5)+mark(124,72,b,5)]
 };
 const M=p=>p.c==='신발'?'step':p.c==='하의'||p.k==='sock'?'walk':p.c==='모자'?'tip':'swing';
-const art=p=>{const[d,inn,over='']=K[p.k](p.a,p.b),i='c'+uid++,sh=['shoe','high','cap','bucket','duff'].includes(p.k);
+const art=p=>{if(PH[p.id])return `<img class="ph" data-m="${M(p)}" src="${p.file}" alt="">`;const[d,inn,over='']=K[p.k](p.a,p.b),i='c'+uid++,sh=['shoe','high','cap','bucket','duff'].includes(p.k);
  return `<svg data-m="${M(p)}" viewBox="${sh?'-6 0 212 220':'-14 -14 228 248'}" aria-hidden="true"><ellipse cx="100" cy="${sh?174:208}" rx="78" ry="7" opacity=".1"/><clipPath id="${i}"><path d="${d}"/></clipPath><path d="${d}" fill="${p.a}"/><g clip-path="url(#${i})">${inn}<path d="M118 0H220V240H138Q150 110 118 0Z" opacity=".13"/><path d="M0 0H62Q40 110 56 240H0Z" fill="#fff" opacity=".12"/></g><path d="${d}" fill="none" stroke="#0004"/>${over}</svg>`};
 const heart='<svg viewBox="0 0 24 24"><path d="M12 20S3 14.500 3 8.500A4.700 4.700 0 0 1 12 6.500A4.700 4.700 0 0 1 21 8.500C21 14.500 12 20 12 20Z"/></svg>';
 const price=p=>`<p class="pr">${p.d?`<i>${p.d}%</i>`:''}${won(p.f)}</p>`, sx={A:'남녀공용',M:'남성',W:'여성'};
@@ -305,24 +284,27 @@ const list=pop=>{
  let r=P.filter(p=>(S.cat==='전체'||(S.cat==='좋아요'?S.like.includes(p.id):p.c===S.cat))&&(!S.sex||p.s==='A'||p.s===S.sex)&&(!q||(p.n+p.c).toLowerCase().includes(q)));
  if(S.sort!=='0')r.sort([0,(a,b)=>a.f-b.f,(a,b)=>b.f-a.f,(a,b)=>b.d-a.d][S.sort]);
  $('grid').innerHTML=r.map(card).join('');$('total').textContent=`상품 ${r.length}개`;$('none').hidden=!!r.length;
- if(pop&&!calm.matches)[...$('grid').querySelectorAll('.pic svg')].slice(0,16).forEach((x,i)=>x.animate([{transform:'translateY(40%) rotate(8deg) scale(.7)'},{transform:'none'}],{duration:520,delay:i*35,fill:'backwards',easing:'cubic-bezier(.2,1.5,.4,1)'}));
+ if(pop&&!calm.matches)[...$('grid').querySelectorAll('.pic>*')].slice(0,16).forEach((x,i)=>x.animate([{transform:'translateY(40%) rotate(8deg) scale(.7)'},{transform:'none'}],{duration:520,delay:i*35,fill:'backwards',easing:'cubic-bezier(.2,1.5,.4,1)'}));
  $('chips').innerHTML=C.map(c=>`<button data-c="${c}" aria-pressed="${c===S.cat}">${c}</button>`).join('');
 };
 const bag=()=>{
  $('count').textContent=S.bag.length;
- $('bagin').innerHTML=`<button class="x" data-x aria-label="닫기">×</button><h2>장바구니</h2>`+(S.bag.length?`<ul>${S.bag.map(([i,z],n)=>`<li><span class="pic">${art(P[i])}</span><div>${P[i].n}<p class="tag">${z}</p>${price(P[i])}</div><button data-r="${n}" aria-label="${P[i].n} 빼기">×</button></li>`).join('')}</ul><p class="sum"><span>합계</span><span>${won(S.bag.reduce((t,[i])=>t+P[i].f,0))}</span></p><button class="main" disabled>주문하기</button><p class="note">시안이라 결제는 연결되어 있지 않습니다.</p>`:'<p>아직 담은 상품이 없습니다.</p>');
+ $('bagin').innerHTML=`<button class="x" data-x aria-label="닫기">×</button><h2>장바구니</h2>`+(S.bag.length?`<ul>${S.bag.map(([i,z],n)=>`<li><span class="pic">${art(By[i])}</span><div>${By[i].n}<p class="tag">${z}</p>${price(By[i])}</div><button data-r="${n}" aria-label="${By[i].n} 빼기">×</button></li>`).join('')}</ul><p class="sum"><span>합계</span><span>${won(S.bag.reduce((t,[i])=>t+By[i].f,0))}</span></p><button class="main" disabled>주문하기</button><p class="note">시안이라 결제는 연결되어 있지 않습니다.</p>`:'<p>아직 담은 상품이 없습니다.</p>');
 };
 let cur=0,size='';
 const sizes=p=>p.c==='신발'?['240','250','260','270','280']:p.c==='모자'||['pack','duff','sock'].includes(p.k)?['FREE']:['S','M','L','XL'];
-const view=i=>{const p=P[cur=i],z=sizes(p);size=z.length===1?z[0]:'';
+const view=i=>{const p=By[cur=i],z=sizes(p);size=z.length===1?z[0]:'';
  $('view').innerHTML=`<button class="x" data-x aria-label="닫기">×</button><div class="item"><div class="pic">${art(p)}</div><div><p class="tag">HWAK ${p.c}, ${sx[p.s]}</p><h2>${p.n}</h2><p class="pr">${p.d?`<i>${p.d}%</i>`:''}${won(p.f)}${p.d?`<s>${won(p.p)}</s>`:''}</p><div class="sizes" role="group" aria-label="사이즈">${z.map(s=>`<button data-z="${s}" aria-pressed="${s===size}">${s}</button>`).join('')}</div><button class="main" id="add" ${size?'':'disabled'}>${size?'장바구니에 담기':'사이즈를 선택하세요'}</button></div></div>`;
  if(!$('view').open)$('view').showModal()};
 const start=d=>{
  try{Object.assign(S,JSON.parse(localStorage.getItem('hwak')||'{}'))}catch{}
  if(d&&d.like)Object.assign(S,d);
- S.bag=S.bag.filter(b=>P[b[0]]);
+ S.bag=S.bag.filter(b=>By[b[0]]);
  $('q').value=S.q;$('sex').value=S.sex;$('sort').value=S.sort;
- $('rail').innerHTML=[0,3,6,2,22,5,12,8,16,10].map((i,n)=>`<li><span class="n">${n+1}</span>${card(P[i])}</li>`).join('');
+ paint();
+};
+const paint=()=>{
+ $('rail').innerHTML=[0,3,6,2,22,5,12,8].map((i,n)=>`<li><span class="n">${n+1}</span>${card(By[i])}</li>`).join('');
  list();bag();
 };
 const toAll=()=>$('all').scrollIntoView();
@@ -354,22 +336,22 @@ hero.addEventListener('pointerleave',()=>hero.style.removeProperty('--x'));
 const fly=()=>{const a=$('view').querySelector('.pic').getBoundingClientRect();$('view').close();
  if(calm.matches){bag();return $('bag').showModal()}
  const t=$('count').getBoundingClientRect(),w=Math.min(a.width,a.height),e=document.createElement('div'),x=a.left+(a.width-w)/2,y=a.top+(a.height-w)/2,dx=t.left+t.width/2-x-w/2,dy=t.top+t.height/2-y-w/2;
- e.className='fly';e.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${w}px`;e.innerHTML=art(P[cur]);document.body.append(e);
+ e.className='fly';e.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${w}px`;e.innerHTML=art(By[cur]);document.body.append(e);
  e.animate([{transform:'none'},{transform:`translate(${dx*.35}px,${dy*.2-60}px) rotate(-14deg) scale(.7)`,offset:.4},{transform:`translate(${dx}px,${dy}px) rotate(24deg) scale(.05)`}],{duration:750,easing:'ease-in'}).onfinish=()=>{e.remove();bag();$('count').animate([{transform:'scale(1.9)'},{transform:'none'}],{duration:350});setTimeout(()=>$('bag').open||$('bag').showModal(),260)}};
 const burst=b=>{if(calm.matches)return;const a=b.getBoundingClientRect();b.firstChild.animate([{transform:'scale(.4)'},{transform:'scale(1.5)'},{transform:'none'}],{duration:420});
  for(let i=0;i<10;i++){const e=document.createElement('i'),t=i/10*6.283;e.className='spark';e.style.cssText=`left:${a.left+19}px;top:${a.top+19}px`;document.body.append(e);e.animate([{transform:'none'},{transform:`translate(${Math.cos(t)*38}px,${Math.sin(t)*38}px) scale(0)`}],{duration:560,easing:'ease-out'}).onfinish=()=>e.remove()}};
 /* 흐르는 띠 */
 const ring='<svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M1.5 7a5.500 5.500 0 0 0 11 0Z" fill="#fff"/></svg>';
-$('tape').innerHTML=('<span>'+['나이트런 후드 셸','템포 쿠션 러너','라이트 퀼팅 푸퍼','스피드 레이서','트랙 집업 재킷','짐 더플 백','버킷 리플렉트 햇'].map(t=>t+ring).join('')+'</span>').repeat(4);
+$('tape').innerHTML=('<span>'+['나이트런 후드 셸','템포 쿠션 러너','라이트 퀼팅 푸퍼','스피드 레이서','컬러블록 윈드브레이커','데일리 롤 백팩','식스패널 러닝 캡'].map(t=>t+ring).join('')+'</span>').repeat(4);
 /* 움직이는 상품 무대: [상품 번호, 배경색, 글자색, 큰 글자] */
-const T=[[3,'#2340e8','#fff','달린다'],[12,'#ffd0c9','#111114','가른다'],[11,'#2c3122','#fff','오른다'],[2,'#ff5a48','#111114','감싼다'],[33,'#dde3ff','#111114','걷는다']];
+const T=[[3,'#2340e8','#fff','달린다'],[12,'#ffd0c9','#111114','가른다'],[22,'#2c3122','#fff','빠르다'],[2,'#ff5a48','#111114','감싼다'],[8,'#dde3ff','#111114','떠난다']];
 const st=$('stage'),el=c=>st.querySelector(c);let at=-1,auto=!calm.matches,seen=false,tick=0;
 el('.dash').innerHTML=Array.from({length:9},(_,i)=>`<i style="top:${16+i*7.5}%;width:${90+i*47%160}px;animation-delay:-${(i*.37%.9).toFixed(2)}s;animation-duration:${(.7+i%4*.16).toFixed(2)}s"></i>`).join('');
-const show=n=>{const old=at;at=(n+T.length)%T.length;const[i,bg,ink,word]=T[at],p=P[i],o=el('.obj'),run=p.c==='신발',mv=!calm.matches&&old>=0;tick=0;
+const show=n=>{const old=at;at=(n+T.length)%T.length;const[i,bg,ink,word]=T[at],p=By[i],o=el('.obj'),run=p.c==='신발',mv=!calm.matches&&old>=0;tick=0;
  if(old>=0)st.style.background=T[old][1];
  el('.disc').style.background=bg;st.style.color=ink;el('.big').textContent=word;el('.dash').hidden=!run;
  $('stname').textContent=p.n;$('stname').append(Object.assign(document.createElement('small'),{textContent:won(p.f)}));
- if(mv){const g=o.cloneNode();g.innerHTML=art(P[T[old][0]]);o.after(g);g.animate([{transform:'translate(-50%,-50%)'},{transform:'translate(-190vw,-70%) rotate(-40deg)'}],{duration:650,easing:'ease-in',fill:'forwards'}).onfinish=()=>g.remove()}
+ if(mv){const g=o.cloneNode();g.innerHTML=art(By[T[old][0]]);o.after(g);g.animate([{transform:'translate(-50%,-50%)'},{transform:'translate(-190vw,-70%) rotate(-40deg)'}],{duration:650,easing:'ease-in',fill:'forwards'}).onfinish=()=>g.remove()}
  o.className='obj '+(run?'run':'hang');o.innerHTML=art(p);
  if(!calm.matches){const z='cubic-bezier(.2,1.25,.4,1)';
   if(mv)el('.disc').animate([{transform:'scale(0)'},{transform:'scale(1)'}],{duration:850,easing:'ease-in-out'});
@@ -391,6 +373,10 @@ const dust=()=>{if(!lit)return;cx.clearRect(0,0,W,H);cx.fillStyle='#fff';const c
 const lamp=new IntersectionObserver(([e])=>{const on=e.isIntersecting&&!calm.matches;if(on&&!lit){lit=true;requestAnimationFrame(dust)}else if(!on)lit=false});lamp.observe(hero);
 /* 푸터 로고 물결 */
 const fl=document.querySelector('footer .logo');fl.setAttribute('aria-label','HWAK');fl.innerHTML=[...'HWAK'].map((c,i)=>`<span style="animation-delay:${i*.16}s">${c}</span>`).join('');
+/* photos 폴더에 사진이 있으면 그림을 사진으로 교체 */
+const probe=(src,ok)=>{const m=new Image();m.onload=()=>ok(m);m.src=src};
+probe('photos/hero.jpg',m=>{m.className='real';m.alt='조명 아래 대표 모델';hero.querySelector(':scope>svg').replaceWith(m)});
+let wait=0;P.forEach(p=>probe(p.file,()=>{PH[p.id]=1;clearTimeout(wait);wait=setTimeout(()=>{paint();el('.obj').innerHTML=art(By[T[at][0]])},120)}));
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 hot?.ready?hot.ready(start):start(hot?.data);
 }
