@@ -19,7 +19,10 @@ form.addEventListener('submit', (event) => {
   input.value = '';
 });
 
-channel.addEventListener('message', (event) => showMessage(event.data, false));
+channel.addEventListener('message', (event) => {
+  if (event.data.type === 'delete') removeMessage(event.data.id);
+  else showMessage(event.data, false);
+});
 
 function createMessage(text) {
   return {
@@ -35,6 +38,22 @@ function showMessage(message, isMine) {
   list.scrollTop = list.scrollHeight;
 }
 
+function removeMessage(id) {
+  document.querySelector(`[data-id="${CSS.escape(id)}"]`)?.remove();
+}
+
+function createDeleteButton(id) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'delete-button';
+  button.textContent = '삭제';
+  button.addEventListener('click', () => {
+    removeMessage(id);
+    channel.postMessage({ type: 'delete', id });
+  });
+  return button;
+}
+
 function createBubble(message, isMine) {
   const bubble = document.createElement('div');
   bubble.className = isMine ? 'message mine' : 'message';
@@ -46,6 +65,7 @@ function createBubble(message, isMine) {
     createText('message-text', message.text),
     createText('message-time', time),
   );
+  if (isMine) bubble.append(createDeleteButton(message.id));
   return bubble;
 }
 
